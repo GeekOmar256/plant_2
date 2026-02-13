@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Analyser</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Plant Analyser</h1>
+        <span id="status-indicator" class="status-dot offline" title="Checking..."></span>
+    </header>
+
+    <main>
+        <!-- Left Column: Camera + Config -->
+        <section class="left-column">
+            <div class="card camera-card">
+                <h2>Live Camera View</h2>
+                <div class="camera-container">
+                    <img id="camera-feed" src="/video_feed" alt="Camera Feed">
+                </div>
+                <div class="camera-buttons">
+                    <button id="btn-capture" class="btn btn-primary" onclick="manualCapture()">
+                        Capture &amp; Analyse Now
+                    </button>
+                    <button id="btn-toggle" class="btn btn-danger" onclick="toggleCapturing()">
+                        Stop Capturing
+                    </button>
+                </div>
+            </div>
+
+            <div class="card config-card">
+                <h2>Capture Settings</h2>
+                <div class="config-row">
+                    <label for="period-input">Capture Period (seconds):</label>
+                    <div class="config-input-group">
+                        <input type="number" id="period-input" min="10" step="1" value="60">
+                        <button class="btn btn-secondary" onclick="updatePeriod()">Save</button>
+                    </div>
+                </div>
+                <p class="config-hint" id="config-status"></p>
+            </div>
+        </section>
+
+        <!-- Right Column: Diagnosis + History -->
+        <section class="right-column">
+            <div class="card diagnosis-card">
+                <h2>Latest Diagnosis</h2>
+                <div id="diagnosis-content" class="diagnosis-content">
+                    <p class="placeholder-text">Waiting for first capture...</p>
+                </div>
+                <p class="last-capture-time" id="last-capture-time"></p>
+            </div>
+
+            <div class="card history-card">
+                <h2>Capture History</h2>
+                <div id="history-list" class="history-list">
+                    <p class="placeholder-text">No captures yet.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

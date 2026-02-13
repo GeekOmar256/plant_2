@@ -1,0 +1,5 @@
+# install OpenCV separately on Pi: sudo apt install python3-opencv
+flask
+firebase-admin
+openai
+python-dotenv
